@@ -62,16 +62,16 @@ function checkAnswer() {
 
 function calculateResult() {
   let total = 0;
-  let unanswered = [];
+  let unanswered_ids = [];
   checkAnswer();
   for (let q of q_objects) {
-    if (q.selectedChoice == null) unanswered.push(q.id);
+    if (q.selectedChoice == null) unanswered_ids.push(q.id);
     if (q.isCorrect) total++;
   }
 
-  if (unanswered.length != 0 && seconds != 0) {
+  if (unanswered_ids.length != 0 && seconds != 0) {
     alert(
-      `You haven't answered the following question numbers: ${unanswered.join(", ")}`,
+      `You haven't answered the following question numbers: ${unanswered_ids.join(", ")}`,
     );
     return;
   }
@@ -91,6 +91,15 @@ function calculateResult() {
   document.querySelector("#prev").disabled = true;
   document.querySelector("#next").disabled = true;
   clearInterval(time);
+
+  let wrong_answers = q_objects.filter((q) => !q.isCorrect);
+
+  for (let wrong_answer of wrong_answers) {
+    const answer = document.createElement("li");
+    answer.innerHTML = `${wrong_answer.id}. ${wrong_answer.text} ( '${wrong_answer.selectedChoice}' ===> <span style='color: green;'>'${wrong_answer.correctAnswer}'</span> )`;
+    answer.style.color = "red";
+    document.querySelector("ul").appendChild(answer);
+  }
 }
 
 function displayQuestion(question) {
@@ -99,18 +108,18 @@ function displayQuestion(question) {
   const answers = document.querySelectorAll('input[type="radio"]');
   const labels = document.querySelectorAll("label");
 
-  if (question.selectedChoice !== null) {
-    radios.forEach((elm, index) => {
-      if (index == question.selectedChoice) elm.checked = true;
-    });
-  }
-
   for (let i = 0; i < question.choices.length; i++) {
     let choice = question.choices[i];
     answers[i].id = choice;
     answers[i].value = choice;
     labels[i].setAttribute("for", choice);
     labels[i].textContent = choice;
+  }
+
+  if (question.selectedChoice !== null) {
+    radios.forEach((elm) => {
+      if (elm.value == question.selectedChoice) elm.checked = true;
+    });
   }
 
   q_text.textContent = `${question.id}. ${question.text}`;
@@ -206,6 +215,9 @@ function displayInitial() {
 
   radios = Array.from(document.querySelectorAll('input[type="radio"]'));
   radios.forEach((radio) => radio.addEventListener("change", checkAnswer));
+
+  let wrong_answers = document.createElement("ul");
+  document.body.appendChild(wrong_answers);
 
   time = setInterval(() => {
     seconds--;
