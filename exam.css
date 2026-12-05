@@ -1,44 +1,120 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+  margin: 0;
+  padding: 30px 15px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 25px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
 #studentName {
-  padding: 5px;
+  padding: 9px;
   width: 250px;
+  max-width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin: 10px 0;
 }
 
-#enterExam {
-  padding: 10px 15px;
-  font-weight: bold;
+#studentName:focus {
+  outline: none;
+  border-color: #555;
 }
 
-#enterExam:hover {
+button {
+  padding: 9px 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #eee;
+  color: #333;
+  font-size: 14px;
   cursor: pointer;
 }
 
-#timer {
-  color: red;
+button:hover:not(:disabled) {
+  background-color: #ddd;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+#enterExam {
   font-weight: bold;
+}
+
+#timer {
+  text-align: center;
+  color: #d32f2f;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+#q_text {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 25px 0;
+}
+
+input[type="radio"] {
+  margin: 10px 5px 10px 0;
+  cursor: pointer;
 }
 
 label {
   margin-right: 20px;
-}
-
-.btn {
-  margin: 20px 5px;
-  padding: 5px 15px;
-}
-
-.btn:hover {
   cursor: pointer;
 }
 
-.btn:disabled {
-  cursor: not-allowed;
+.btn {
+  margin: 20px 5px 10px 0;
+  min-width: 90px;
 }
 
 #result {
   font-weight: bold;
+  font-size: 17px;
+  margin-top: 20px;
 }
 
-input[type="radio"]:hover,
-label:hover {
-  cursor: pointer;
+@media (max-width: 500px) {
+  body {
+    padding: 15px 10px;
+  }
+
+  .container {
+    padding: 15px;
+  }
+
+  #studentName {
+    width: 100%;
+  }
+
+  #enterExam {
+    margin-top: 10px;
+  }
+
+  label {
+    display: inline-block;
+    margin-bottom: 10px;
+  }
 }
