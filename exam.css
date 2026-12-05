@@ -1,0 +1,39 @@
+#studentName {
+  padding: 5px;
+  width: 250px;
+}
+
+#enterExam {
+  padding: 10px 15px;
+  font-weight: bold;
+}
+
+#enterExam:hover {
+  cursor: pointer;
+}
+
+#timer {
+  color: red;
+  font-weight: bold;
+}
+
+label {
+  margin-right: 20px;
+}
+
+.btn {
+  margin: 20px 5px;
+  padding: 5px 15px;
+}
+
+.btn:hover {
+  cursor: pointer;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+}
+
+#result {
+  font-weight: bold;
+}
