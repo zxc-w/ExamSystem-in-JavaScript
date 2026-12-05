@@ -14,7 +14,7 @@ async function loadQuestions() {
   questions = await raw.json();
 
   for (let q of questions) {
-    q_objects.push(new Question(q.id, q.question, q.answers, q.correctAnswer));
+    q_objects.push(new Question(q.id, q.question, q.options, q.correctAnswer));
   }
 }
 
@@ -25,13 +25,13 @@ class Question {
     this.id = id;
     this.text = text;
     this.choices = choices;
-    this.correctAnswerIndex = correctAnswer;
+    this.correctAnswer = correctAnswer;
     this.isCorrect = false;
     this.selectedChoice = null;
   }
 
   checkAnswer(selectedAnswer) {
-    return this.correctAnswerIndex == selectedAnswer;
+    return this.correctAnswer == selectedAnswer;
   }
 }
 
@@ -41,9 +41,10 @@ function isValid(name) {
 }
 
 function getSelectedIndex() {
-  const value = radios.findIndex((elm) => elm.checked);
-  q_objects[currentIndex].selectedChoice = value == -1 ? null : value;
-  return value;
+  const index = radios.findIndex((elm) => elm.checked);
+  q_objects[currentIndex].selectedChoice =
+    index == -1 ? null : radios[index].value;
+  return index;
 }
 
 function checkAnswer() {
@@ -51,10 +52,11 @@ function checkAnswer() {
   const selected = getSelectedIndex();
 
   if (selected == -1) return;
-  else if (question.checkAnswer(selected)) question.isCorrect = true;
+  else if (question.checkAnswer(question.selectedChoice))
+    question.isCorrect = true;
   else {
     question.isCorrect = false;
-    question.selectedChoice = selected;
+    question.selectedChoice = question.selectedChoice;
   }
 }
 
@@ -106,6 +108,7 @@ function displayQuestion(question) {
   for (let i = 0; i < question.choices.length; i++) {
     let choice = question.choices[i];
     answers[i].id = choice;
+    answers[i].value = choice;
     labels[i].setAttribute("for", choice);
     labels[i].textContent = choice;
   }
@@ -165,6 +168,7 @@ function displayInitial() {
     const ans = document.createElement("input");
     ans.type = "radio";
     ans.name = "choice";
+    ans.value = choice;
     ans.id = choice;
 
     const label = document.createElement("label");

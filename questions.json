@@ -1,112 +1,97 @@
 [
   {
     "id": 1,
-    "question": "Which keyword is used to declare a variable that cannot be reassigned?",
-    "answers": ["var", "let", "const", "static"],
-    "correctAnswer": 2
+    "question": "Which keyword declares a constant in JavaScript?",
+    "options": ["var", "let", "const", "define"],
+    "correctAnswer": "const"
   },
   {
     "id": 2,
-    "question": "Which method is used to print something to the browser console?",
-    "answers": ["console.print()", "console.log()", "print.console()", "log()"],
-    "correctAnswer": 1
+    "question": "What is the result of typeof null?",
+    "options": ["null", "undefined", "object", "number"],
+    "correctAnswer": "object"
   },
   {
     "id": 3,
-    "question": "What is the output of typeof 'Hello'?",
-    "answers": ["number", "boolean", "object", "string"],
-    "correctAnswer": 3
+    "question": "Which method converts JSON string into an object?",
+    "options": [
+      "JSON.parse()",
+      "JSON.stringify()",
+      "parse.JSON()",
+      "toObject()"
+    ],
+    "correctAnswer": "JSON.parse()"
   },
   {
     "id": 4,
-    "question": "Which symbol is used for strict equality comparison?",
-    "answers": ["==", "===", "=", "!="],
-    "correctAnswer": 1
+    "question": "Which symbol is used for single-line comments?",
+    "options": ["//", "#", "/* */"],
+    "correctAnswer": "//"
   },
   {
     "id": 5,
-    "question": "Which method adds an element to the end of an array?",
-    "answers": ["push()", "pop()", "shift()", "unshift()"],
-    "correctAnswer": 0
+    "question": "Which operator checks both value and type?",
+    "options": ["==", "===", "!=", "="],
+    "correctAnswer": "==="
   },
   {
     "id": 6,
-    "question": "How do you declare a function in JavaScript?",
-    "answers": [
-      "function = myFunction()",
-      "function myFunction()",
-      "def myFunction()",
-      "create myFunction()"
-    ],
-    "correctAnswer": 1
+    "question": "Which company developed JavaScript?",
+    "options": ["Microsoft", "Netscape", "Google", "Oracle"],
+    "correctAnswer": "Netscape"
   },
   {
     "id": 7,
-    "question": "Which loop executes its code at least once?",
-    "answers": ["for", "while", "do...while", "for...in"],
-    "correctAnswer": 2
+    "question": "Which function adds an element to the end of an array?",
+    "options": ["shift()", "unshift()", "push()", "pop()"],
+    "correctAnswer": "push()"
   },
   {
     "id": 8,
-    "question": "What does the DOM stand for?",
-    "answers": [
-      "Data Object Model",
-      "Document Object Model",
-      "Display Object Management",
-      "Document Oriented Method"
-    ],
-    "correctAnswer": 1
+    "question": "Which keyword defines a class in ES6?",
+    "options": ["class", "function", "constructor", "object"],
+    "correctAnswer": "class"
   },
   {
     "id": 9,
-    "question": "Which method converts a JSON string into a JavaScript object?",
-    "answers": [
-      "JSON.stringify()",
-      "JSON.convert()",
-      "JSON.parse()",
-      "JSON.object()"
-    ],
-    "correctAnswer": 2
+    "question": "What is the default value of uninitialized variables?",
+    "options": ["null", "undefined", "0", "NaN"],
+    "correctAnswer": "undefined"
   },
   {
     "id": 10,
-    "question": "Which keyword is used to create a class in JavaScript?",
-    "answers": ["object", "class", "constructor", "new"],
-    "correctAnswer": 1
+    "question": "Which method joins all array elements into a string?",
+    "options": ["concat()", "join()", "toString()", "map()"],
+    "correctAnswer": "join()"
   },
   {
     "id": 11,
-    "question": "What is the result of 5 + '5'?",
-    "answers": ["10", "55", "Error", "NaN"],
-    "correctAnswer": 1
+    "question": "Which loop runs at least once?",
+    "options": ["for", "while", "do ... while", "for ... in"],
+    "correctAnswer": "do ... while"
   },
   {
     "id": 12,
-    "question": "Which method removes the last element from an array?",
-    "answers": ["shift()", "slice()", "pop()", "splice()"],
-    "correctAnswer": 2
+    "question": "Which object is the top-level object in browsers?",
+    "options": ["document", "window", "global", "this"],
+    "correctAnswer": "window"
   },
   {
     "id": 13,
-    "question": "What does the 'this' keyword refer to?",
-    "answers": [
-      "The current execution context",
-      "The parent HTML element",
-      "The last declared variable",
-      "The global function only"
-    ],
-    "correctAnswer": 0
+    "question": "Which method converts a number to a string?",
+    "options": ["toString()", "String()", "Number()", "parseInt()"],
+    "correctAnswer": "toString()"
   },
   {
     "id": 14,
-    "question": "Which keyword is used to inherit a class in JavaScript?",
-    "answers": ["implements", "extends", "inherits", "super"],
-    "correctAnswer": 1
+    "question": "What does isNaN('text') return?",
+    "options": ["true", "false", "NaN", "undefined"],
+    "correctAnswer": "true"
   },
   {
     "id": 15,
-    "question": "Which array method creates a new array by transforming each element?",
-    "answers": ["filter()", "forEach()", "map()", "reduce()"],
-    "correctAnswer": 2
+    "question": "Which event fires when a user clicks a button?",
+    "options": ["onmouseover", "onclick", "onchange", "onload"],
+    "correctAnswer": "onclick"
   }
 ]
