@@ -1,6 +1,7 @@
 const btn = document.querySelector("#enterExam");
 const input = document.querySelector("#studentName");
 const timer = document.querySelector("#timer");
+let radios;
 let seconds = 120;
 let time;
 
@@ -40,10 +41,8 @@ function isValid(name) {
 }
 
 function getSelectedIndex() {
-  const radios = Array.from(document.querySelectorAll('input[type="radio"]'));
   const value = radios.findIndex((elm) => elm.checked);
-  q_objects[currentIndex].selectedChoice = value;
-  radios.forEach((radio) => (radio.checked = false));
+  q_objects[currentIndex].selectedChoice = value == -1 ? null : value;
   return value;
 }
 
@@ -53,6 +52,10 @@ function checkAnswer() {
 
   if (selected == -1) return;
   else if (question.checkAnswer(selected)) question.isCorrect = true;
+  else {
+    question.isCorrect = false;
+    question.selectedChoice = selected;
+  }
 }
 
 function calculateResult() {
@@ -60,9 +63,7 @@ function calculateResult() {
   let unanswered = [];
   checkAnswer();
   for (let q of q_objects) {
-    if (q.selectedChoice == -1) {
-      unanswered.push(q.id);
-    }
+    if (q.selectedChoice == null) unanswered.push(q.id);
     if (q.isCorrect) total++;
   }
 
@@ -74,15 +75,13 @@ function calculateResult() {
   }
 
   let result = (total / q_objects.length) * 100;
-  result = result.toFixed(2);
-
   const resElm = document.querySelector("#result");
 
   if (result >= 50) {
-    resElm.textContent = `Congrats! You passed. (${result}%)`;
+    resElm.textContent = `Congrats! You passed. (${result.toFixed(2)}%)`;
     resElm.style.color = "seagreen";
   } else {
-    resElm.textContent = `Looks like you didn't pass :( (${result}%)`;
+    resElm.textContent = `Looks like you didn't pass :( (${result.toFixed(2)}%)`;
     resElm.style.color = `red`;
   }
 
@@ -93,10 +92,10 @@ function calculateResult() {
 }
 
 function displayQuestion(question) {
+  radios.forEach((radio) => (radio.checked = false));
   const q_text = document.querySelector("#q_text");
   const answers = document.querySelectorAll('input[type="radio"]');
   const labels = document.querySelectorAll("label");
-  const radios = Array.from(document.querySelectorAll('input[type="radio"]'));
 
   if (question.selectedChoice !== null) {
     radios.forEach((elm, index) => {
@@ -115,7 +114,6 @@ function displayQuestion(question) {
 }
 
 function displayNext() {
-  checkAnswer();
   currentIndex++;
   if (currentIndex >= q_objects.length) currentIndex = q_objects.length - 1;
   let currentQuestion = q_objects[currentIndex];
@@ -124,15 +122,11 @@ function displayNext() {
     const next = document.querySelector("#next");
     next.textContent = "Submit";
     next.onclick = calculateResult;
-  } else {
-    const prev = document.querySelector("#prev");
-    prev.textContent = "Previous";
   }
   document.querySelector("#prev").style.visibility = "visible";
 }
 
 function displayPrevious() {
-  checkAnswer();
   currentIndex--;
   if (currentIndex <= 0) {
     document.querySelector("#prev").style.visibility = "hidden";
@@ -205,6 +199,9 @@ function displayInitial() {
   document.body.appendChild(prev);
   document.body.appendChild(next);
   document.body.appendChild(result);
+
+  radios = Array.from(document.querySelectorAll('input[type="radio"]'));
+  radios.forEach((radio) => radio.addEventListener("change", checkAnswer));
 
   time = setInterval(() => {
     seconds--;
