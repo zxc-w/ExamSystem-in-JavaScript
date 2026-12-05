@@ -37,3 +37,8 @@ label {
 #result {
   font-weight: bold;
 }
+
+input[type="radio"]:hover,
+label:hover {
+  cursor: pointer;
+}
